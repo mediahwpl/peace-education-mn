@@ -101,17 +101,10 @@
 
 .pe-hero-content h1 {
     font-size:60px;
-    margin-bottom:20px;
+    margin-bottom:60px;
+    margin-top: 55px;
     color: rgba(255, 255, 255, 1);
 }
-
-.pe-hero-content p {
-    margin-bottom: 35px;
-    color: rgba(255, 255, 255, 1);
-    font-size: 16px;
-    line-height: 2;
-}
-
 
 /* =========================================
    5. ABOUT SECTION

@@ -746,26 +746,18 @@ header{
 
 .letter-grid {
     display: grid;
-
     /* Нэг мөрөнд хэвтээ байрлуулна */
     grid-auto-flow: column;
-
     /* Desktop дээр 6 захидал харагдана */
     grid-auto-columns: calc((100% - 100px) / 6);
-
     grid-template-columns: none;
     grid-template-rows: 1fr;
-
     gap: 20px;
-
     overflow-x: auto;
     overflow-y: hidden;
-
     padding: 10px 5px 20px;
-
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
-
     -webkit-overflow-scrolling: touch;
 }
 
@@ -774,24 +766,18 @@ header{
 .letter-card {
     min-width: 0;
     width: 100%;
-
     cursor: pointer;
     overflow: hidden;
-
     border-radius: 15px;
-
     scroll-snap-align: start;
-
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .letter-card img {
     width: 100%;
     height: 320px;
-
     display: block;
     object-fit: cover;
-
     transition: transform 0.3s;
 }
 
