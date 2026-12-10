@@ -1,49 +1,14 @@
+document.addEventListener("DOMContentLoaded", function () {
 
 
-    // ==== Reveal Animation ====
-
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("active");
-
-                const cards = entry.target.querySelectorAll(".news-card");
-
-                cards.forEach((card, index) => {
-
-                    setTimeout(() => {
-
-                        card.classList.add("active");
-
-                    }, index * 120);
-
-                });
-
-                observer.unobserve(entry.target);
-
-            }
-
-        });
-
-    }, {
-        threshold: 0.15
-    });
-
-
-    document.querySelectorAll(".section-reveal").forEach(section => {
-
-        revealObserver.observe(section);
-
-    });
-
-    document.addEventListener("DOMContentLoaded", function () {
+    // =========================================
+    // NEWS PAGINATION
+    // =========================================
 
     const newsCards = document.querySelectorAll(".news-card");
 
     const prevBtn = document.getElementById("prevPage");
+
     const nextBtn = document.getElementById("nextPage");
 
     const pageNumbers = document.getElementById("pageNumbers");
@@ -51,33 +16,32 @@
     const newsSection = document.getElementById("international-news");
 
     let currentPage = 1;
+
     let itemsPerPage = 6;
 
-
-    // =========================================
-    // ДЭЛГЭЦИЙН ХЭМЖЭЭГ ШАЛГАХ
-    // =========================================
 
     function getItemsPerPage() {
 
         if (window.innerWidth <= 768) {
+
             return 2;
+
         }
 
         else if (window.innerWidth <= 1024) {
+
             return 4;
+
         }
 
         else {
+
             return 6;
+
         }
 
     }
 
-
-    // =========================================
-    // НИЙТ ХУУДАСНЫ ТОО
-    // =========================================
 
     function getTotalPages() {
 
@@ -85,10 +49,6 @@
 
     }
 
-
-    // =========================================
-    // ХУУДАС ХАРУУЛАХ
-    // =========================================
 
     function showPage(page) {
 
@@ -125,10 +85,6 @@
     }
 
 
-    // =========================================
-    // ХУУДАСНЫ ДУГААР ҮҮСГЭХ
-    // =========================================
-
     function updatePagination() {
 
         const totalPages = getTotalPages();
@@ -150,8 +106,6 @@
             if (i === currentPage) {
 
                 button.classList.add("active");
-
-                button.setAttribute("aria-current", "page");
 
             }
 
@@ -177,10 +131,6 @@
     }
 
 
-    // =========================================
-    // NEWS ХЭСЭГ РҮҮ БУЦАХ
-    // =========================================
-
     function scrollToNews() {
 
         newsSection.scrollIntoView({
@@ -193,10 +143,6 @@
 
     }
 
-
-    // =========================================
-    // PREVIOUS PAGE
-    // =========================================
 
     prevBtn.addEventListener("click", function () {
 
@@ -211,10 +157,6 @@
     });
 
 
-    // =========================================
-    // NEXT PAGE
-    // =========================================
-
     nextBtn.addEventListener("click", function () {
 
         if (currentPage < getTotalPages()) {
@@ -227,10 +169,6 @@
 
     });
 
-
-    // =========================================
-    // ДЭЛГЭЦИЙН ХЭМЖЭЭ ӨӨРЧЛӨГДӨХӨД
-    // =========================================
 
     let resizeTimer;
 
@@ -247,20 +185,141 @@
     });
 
 
-    // =========================================
-    // АНХНЫ ХУУДАС
-    // =========================================
-
     if (newsCards.length > 0) {
 
         showPage(1);
 
     }
 
-    else {
 
-        document.querySelector(".news-pagination").style.display = "none";
+
+    // =========================================
+    // NEWS LIGHTBOX
+    // =========================================
+
+    const lightbox = document.getElementById("news-lightbox");
+
+    const closeBtn = document.getElementById("news-lightbox-close");
+
+    const lightboxImg = document.getElementById("news-lightbox-img");
+
+    const lightboxTitle = document.getElementById("news-lightbox-title");
+
+    const lightboxDate = document.getElementById("news-lightbox-date");
+
+    const lightboxCategory = document.getElementById("news-lightbox-category");
+
+    const lightboxSource = document.getElementById("news-lightbox-source");
+
+    const lightboxDescription = document.getElementById("news-lightbox-description");
+
+
+    // =========================================
+    // OPEN LIGHTBOX
+    // =========================================
+
+    newsCards.forEach(card => {
+
+        card.addEventListener("click", function () {
+
+            const image = card.querySelector(".news-image img");
+
+            const description = card.querySelector(".news-full-description");
+
+            const title = card.dataset.title;
+
+            const date = card.dataset.date;
+
+            const category = card.dataset.category;
+
+            const source = card.dataset.source;
+
+
+            lightboxImg.src = image.src;
+
+            lightboxImg.alt = image.alt;
+
+            lightboxTitle.textContent = title;
+
+            lightboxDate.innerHTML =
+                '<i class="fa-regular fa-calendar"></i> ' + date;
+
+            lightboxCategory.innerHTML =
+                '<i class="fa-solid fa-tag"></i> ' + category;
+
+            lightboxSource.innerHTML =
+                '<i class="fa-solid fa-globe"></i> ' + source;
+
+
+            if (description) {
+
+                lightboxDescription.innerHTML = description.innerHTML;
+
+            }
+
+
+            lightbox.classList.add("show");
+
+            document.body.style.overflow = "hidden";
+
+        });
+
+
+        // Keyboard accessibility
+
+        card.setAttribute("tabindex", "0");
+
+        card.setAttribute("role", "button");
+
+        card.addEventListener("keydown", function (event) {
+
+            if (event.key === "Enter" || event.key === " ") {
+
+                event.preventDefault();
+
+                card.click();
+
+            }
+
+        });
+
+    });
+
+
+
+    // =========================================
+    // CLOSE LIGHTBOX
+    // =========================================
+
+    function closeLightbox() {
+
+        lightbox.classList.remove("show");
+
+        document.body.style.overflow = "";
 
     }
 
+
+    closeBtn.addEventListener("click", closeLightbox);
+
+
+    // Хар хэсэг дээр дарахад хаах
+
+    lightbox.addEventListener("click", function (event) {
+
+        if (event.target === lightbox) {
+
+            closeLightbox();
+
+        }
+
+    });
+
+
+    // ESC товчоор хаах
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+    });
 });

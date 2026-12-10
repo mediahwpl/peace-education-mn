@@ -959,6 +959,7 @@
     font-weight:bold;
     border-radius:30px;
     transition:0.3s;
+    margin-inline: 20px;
 }
 
 .cta-btn:hover {
