@@ -47,6 +47,12 @@ header {
     color: #c07d56;
 }
 
+/* Active Navigation Menu */
+
+.nav-links a.active {
+    color: #c07d56;
+}
+
 /* HAMBURGER BUTTON - DESKTOP ДЭЭР НУУНА */
 
 .hamburger {
